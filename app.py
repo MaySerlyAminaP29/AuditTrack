@@ -85,6 +85,7 @@ def tambah_temuan():
         return jsonify({"error": str(e)}), 400
 
 
+
 # PUT: Memperbarui temuan
 @app.route("/api/temuan/<int:id_temuan>", methods=["PUT"])
 def update_temuan(id_temuan):
@@ -99,15 +100,18 @@ def update_temuan(id_temuan):
         data = request.get_json(silent=True)
         validasi_input(data)
 
-        temuan.judul = data["judul"]
-        temuan.kategori = data["kategori"]
-        temuan.pic = data["pic"]
-        temuan.deadline = data["deadline"]
-        temuan.set_status(data["status"])
+        hasil = manager.update_temuan(
+            id_temuan,
+            data["judul"],
+            data["kategori"],
+            data["pic"],
+            data["deadline"],
+            data["status"]
+        )
 
         return jsonify({
             "message": "Temuan berhasil diperbarui!",
-            "data": temuan.to_dict()
+            "data": hasil
         }), 200
 
     except ValueError as e:

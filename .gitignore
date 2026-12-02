@@ -4,3 +4,7 @@ venv/
 .venv/
 .env
 .vscode/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
