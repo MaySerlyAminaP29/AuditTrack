@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuditTrack - Monitoring Audit</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>AuditTrack<span>.</span></h2>
+            <small>Audit Monitoring System</small>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link">▦ Dashboard</a>
+            <a href="#data-temuan" class="nav-link">▤ Data Temuan</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            AuditTrack v1.0
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <span>Monitoring / Dashboard</span>
+            <div class="avatar">A</div>
+        </header>
+
+        <section id="dashboard">
+            <div class="page-heading">
+                <h1>Dashboard Monitoring</h1>
+                <p>Kelola dan pantau tindak lanjut temuan audit.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <p>Total Temuan</p>
+                    <h2 id="total">0</h2>
+                </div>
+
+                <div class="stat-card open">
+                    <p>Open</p>
+                    <h2 id="open">0</h2>
+                </div>
+
+                <div class="stat-card progress">
+                    <p>On Progress</p>
+                    <h2 id="on_progress">0</h2>
+                </div>
+
+                <div class="stat-card closed">
+                    <p>Closed</p>
+                    <h2 id="closed">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="data-temuan">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Daftar Temuan Audit</h2>
+                    <p>Manajemen dan pemantauan temuan audit.</p>
+                </div>
+
+                <button class="btn-primary" id="btn-tambah">
+                    + Tambah Temuan
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Temuan Audit</th>
+                            <th>Kategori</th>
+                            <th>PIC</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabel-temuan">
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                Belum ada data temuan audit.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            AuditTrack — Sistem Monitoring Tindak Lanjut Temuan Audit
+        </footer>
+
+    </main>
+
+    <dialog id="modal-temuan">
+        <div class="modal-header">
+            <h2 id="modal-title">Tambah Temuan Audit</h2>
+            <button type="button" id="btn-close" class="btn-close">
+                &times;
+            </button>
+        </div>
+
+        <form id="form-temuan">
+            <input type="hidden" id="id-temuan">
+
+            <label for="judul">Judul Temuan</label>
+            <input type="text" id="judul"
+                   placeholder="Masukkan judul temuan" required>
+
+            <label for="kategori">Kategori Temuan</label>
+            <select id="kategori" required>
+                <option value="">Pilih kategori</option>
+                <option value="Major">Major</option>
+                <option value="Minor">Minor</option>
+                <option value="Catatan">Catatan</option>
+            </select>
+
+            <label for="pic">Penanggung Jawab (PIC)</label>
+            <input type="text" id="pic"
+                   placeholder="Masukkan penanggung jawab" required>
+
+            <label for="deadline">Batas Waktu</label>
+            <input type="date" id="deadline" required>
+
+            <label for="status">Status Tindak Lanjut</label>
+            <select id="status" required>
+                <option value="Open">Open</option>
+                <option value="On Progress">On Progress</option>
+                <option value="Closed">Closed</option>
+            </select>
+
+            <p id="form-error" class="error-message"></p>
+
+            <div class="modal-actions">
+                <button type="button" id="btn-batal"
+                        class="btn-secondary">Batal</button>
+                <button type="submit"
+                        class="btn-primary">Simpan Temuan</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
