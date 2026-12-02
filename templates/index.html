@@ -13,12 +13,20 @@
     <aside class="sidebar">
         <div class="brand">
             <h2>AuditTrack<span>.</span></h2>
-            <small>Audit Monitoring System</small>
+            <small>Lembaga Penjaminan Mutu</small>
+            <small>UIN Raden Intan Lampung</small>
         </div>
 
         <nav>
-            <a href="#dashboard" class="nav-link">▦ Dashboard</a>
-            <a href="#data-temuan" class="nav-link">▤ Data Temuan</a>
+            <a href="#dashboard" class="nav-link active"
+            data-page="dashboard">
+                ▦ Dashboard
+            </a>
+
+            <a href="#data-temuan" class="nav-link"
+            data-page="data-temuan">
+                ▤ Data Temuan
+            </a>
         </nav>
 
         <div class="sidebar-footer">
@@ -33,13 +41,14 @@
             <div class="avatar">A</div>
         </header>
 
-        <section id="dashboard">
+        <section id="dashboard" class="page-section active">
             <div class="page-heading">
                 <h1>Dashboard Monitoring</h1>
                 <p>Kelola dan pantau tindak lanjut temuan audit.</p>
             </div>
 
             <div class="stats-grid">
+
                 <div class="stat-card total">
                     <p>Total Temuan</p>
                     <h2 id="total">0</h2>
@@ -59,10 +68,30 @@
                     <p>Closed</p>
                     <h2 id="closed">0</h2>
                 </div>
+
+                <div class="stat-card overdue">
+                    <p>Overdue</p>
+                    <h2 id="overdue">0</h2>
+                </div>
+
+            </div>
+            <div class="completion-card">
+                <div class="completion-header">
+                    <h3>Progress Penyelesaian Temuan</h3>
+                    <strong id="persentase">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-fill"></div>
+                </div>
+
+                <p id="progress-info">
+                    0 dari 0 temuan telah diselesaikan
+                </p>
             </div>
         </section>
 
-        <section class="panel" id="data-temuan">
+        <section class="panel page-section" id="data-temuan">
 
             <div class="panel-header">
                 <div>
@@ -74,7 +103,25 @@
                     + Tambah Temuan
                 </button>
             </div>
+            <div class="filter-bar">
+                <input type="search" id="search"
+                    placeholder="Cari temuan atau PIC...">
 
+                <select id="filter-kategori">
+                    <option value="">Semua Kategori</option>
+                    <option value="Major">Major</option>
+                    <option value="Minor">Minor</option>
+                    <option value="Catatan">Catatan</option>
+                </select>
+
+                <select id="filter-status">
+                    <option value="">Semua Status</option>
+                    <option value="Open">Open</option>
+                    <option value="On Progress">On Progress</option>
+                    <option value="Closed">Closed</option>
+                    <option value="Overdue">Overdue</option>
+                </select>
+            </div>
             <div class="table-wrapper">
                 <table>
                     <thead>
@@ -84,6 +131,7 @@
                             <th>Kategori</th>
                             <th>PIC</th>
                             <th>Deadline</th>
+                            <th>Sisa Waktu</th>
                             <th>Status</th>
                             <th>Aksi</th>
                         </tr>
@@ -91,7 +139,7 @@
 
                     <tbody id="tabel-temuan">
                         <tr>
-                            <td colspan="7" class="empty-state">
+                            <td colspan="8" class="empty-state">
                                 Belum ada data temuan audit.
                             </td>
                         </tr>

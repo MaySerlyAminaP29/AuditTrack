@@ -380,3 +380,178 @@ form input:focus, form select:focus {
         font-size: 24px;
     }
 }
+
+/* Identitas LPM */
+.brand small {
+    display: block;
+    line-height: 1.7;
+}
+
+/* Dashboard tracking */
+.stats-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.stat-card.overdue {
+    border-top-color: #b91c1c;
+    color: #b91c1c;
+}
+
+.completion-card {
+    background: white;
+    border: 1px solid #e1e8e4;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 28px;
+}
+
+.completion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.completion-header h3 {
+    font-size: 16px;
+}
+
+.completion-header strong {
+    color: #247257;
+    font-size: 24px;
+}
+
+.progress-track {
+    height: 12px;
+    background: #e3ebe6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #247257;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#progress-info {
+    color: #71827a;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* Pencarian dan filter */
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-bar input,
+.filter-bar select {
+    padding: 11px 14px;
+    border: 1px solid #d5e0d9;
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+    color: #20352e;
+}
+
+.filter-bar input {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* Informasi deadline */
+.time-overdue {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.time-warning {
+    color: #a87916;
+    font-weight: 600;
+}
+
+.time-normal {
+    color: #52645c;
+}
+
+.time-closed {
+    color: #247257;
+    font-weight: 600;
+}
+
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-bar {
+        flex-direction: column;
+    }
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    min-height: 120px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* Navigasi halaman */
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.nav-link:first-child {
+    background: transparent;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    background: #286454;
+    color: white;
+}
+
+#data-temuan {
+    margin-top: 30px;
+}
